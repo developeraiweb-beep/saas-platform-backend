@@ -1,0 +1,41 @@
+[
+  {"category":"Business & Corporate","templateName":"Consulting Pro","price":199,"description":"Landing page for consulting firms with services showcase","subscriptionTier":"premium"},
+  {"category":"Business & Corporate","templateName":"Legal Advisor","price":179,"description":"Professional law firm website template","subscriptionTier":"premium"},
+  {"category":"Business & Corporate","templateName":"Finance Hub","price":189,"description":"Accounting & finance services site","subscriptionTier":"premium"},
+  {"category":"Business & Corporate","templateName":"Startup Launch","price":149,"description":"Clean landing page for startups & product launches","subscriptionTier":"basic"},
+  {"category":"Business & Corporate","templateName":"Marketing Agency","price":199,"description":"Agency portfolio with client case studies","subscriptionTier":"premium"},
+
+  {"category":"E-Commerce & Retail","templateName":"Fashion Store","price":249,"description":"Online clothing & accessories store","subscriptionTier":"premium"},
+  {"category":"E-Commerce & Retail","templateName":"Gadget Shop","price":259,"description":"Electronics & gadgets online store","subscriptionTier":"premium"},
+  {"category":"E-Commerce & Retail","templateName":"Health & Beauty Shop","price":229,"description":"Cosmetics & skincare e-commerce site","subscriptionTier":"premium"},
+  {"category":"E-Commerce & Retail","templateName":"Grocery Express","price":199,"description":"Supermarket & food delivery template","subscriptionTier":"basic"},
+
+  {"category":"Services & Freelancers","templateName":"Portfolio Pro","price":149,"description":"Personal portfolio for designers, photographers","subscriptionTier":"free"},
+  {"category":"Services & Freelancers","templateName":"Personal Trainer","price":179,"description":"Fitness coach website with class booking","subscriptionTier":"basic"},
+  {"category":"Services & Freelancers","templateName":"Tutor Online","price":159,"description":"Educational services & online courses","subscriptionTier":"basic"},
+  {"category":"Services & Freelancers","templateName":"Event Planner","price":169,"description":"Event & wedding planning template","subscriptionTier":"basic"},
+
+  {"category":"Hospitality & Lifestyle","templateName":"Restaurant Delight","price":199,"description":"Restaurant site with menu & reservations","subscriptionTier":"premium"},
+  {"category":"Hospitality & Lifestyle","templateName":"Hotel Lux","price":249,"description":"Hotel & BnB booking website template","subscriptionTier":"premium"},
+  {"category":"Hospitality & Lifestyle","templateName":"Travel Explorer","price":229,"description":"Travel agency site with package listings","subscriptionTier":"premium"},
+  {"category":"Hospitality & Lifestyle","templateName":"Lifestyle Blog","price":149,"description":"Personal blog & content showcase","subscriptionTier":"free"},
+
+  {"category":"Health & Wellness","templateName":"Clinic Care","price":199,"description":"Doctor / dentist website template","subscriptionTier":"premium"},
+  {"category":"Health & Wellness","templateName":"Yoga Studio","price":179,"description":"Yoga / wellness studio with class schedule","subscriptionTier":"basic"},
+  {"category":"Health & Wellness","templateName":"Nutrition Expert","price":159,"description":"Dietitian / nutritionist personal site","subscriptionTier":"basic"},
+
+  {"category":"Tech & Software","templateName":"SaaS Landing","price":199,"description":"SaaS product promo & signup landing page","subscriptionTier":"premium"},
+  {"category":"Tech & Software","templateName":"App Promo","price":189,"description":"Mobile app showcase with download links","subscriptionTier":"basic"},
+  {"category":"Tech & Software","templateName":"IT Services","price":209,"description":"IT & software company website","subscriptionTier":"premium"},
+  {"category":"Tech & Software","templateName":"Tech Blog","price":149,"description":"Blog template for tech & coding topics","subscriptionTier":"free"},
+
+  {"category":"Creative & Entertainment","templateName":"Music Band","price":179,"description":"Musician / band portfolio template","subscriptionTier":"basic"},
+  {"category":"Creative & Entertainment","templateName":"Art Gallery","price":199,"description":"Artist / gallery showcase site","subscriptionTier":"premium"},
+  {"category":"Creative & Entertainment","templateName":"Podcast Pro","price":149,"description":"Podcast promotion & episodes page","subscriptionTier":"free"},
+  {"category":"Creative & Entertainment","templateName":"Event Promo","price":159,"description":"Template for concerts / events","subscriptionTier":"basic"},
+
+  {"category":"Nonprofits & Community","templateName":"Charity Fund","price":179,"description":"NGO / charity donation site","subscriptionTier":"basic"},
+  {"category":"Nonprofits & Community","templateName":"Community Hub","price":149,"description":"Community / local initiative site","subscriptionTier":"free"},
+  {"category":"Nonprofits & Community","templateName":"Church / Religion","price":169,"description":"Religious organization website","subscriptionTier":"basic"},
+  {"category":"Nonprofits & Community","templateName":"Local Gov","price":199,"description":"Local government info & services site","subscriptionTier":"premium"}
+]

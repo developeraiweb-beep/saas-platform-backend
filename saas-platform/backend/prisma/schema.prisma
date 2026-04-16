@@ -1,0 +1,28 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL") // must match .env
+}
+
+model Plan {
+  id             String   @id
+  name           String
+  priceMonthly   Int
+  priceYearly    Int
+  websites       Int
+  customDomain   Boolean  @default(false)
+  ecommerce      Boolean  @default(false)
+  analytics      Boolean  @default(false)
+  prioritySupport Boolean @default(false)  // added field
+
+  currency       String   @default("USD")
+  isCustom       Boolean  @default(false)
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

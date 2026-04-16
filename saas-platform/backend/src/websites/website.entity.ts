@@ -8,12 +8,10 @@ import {
   UpdateDateColumn,
   Index,
 } from 'typeorm';
-
 import { User } from '../users/user.entity';
 
 @Entity()
 export class Website {
-
   @PrimaryGeneratedColumn()
   id!: number;
 
@@ -28,7 +26,7 @@ export class Website {
   features?: string;
 
   @Column({ default: true })
-isTemplate!: boolean; 
+  isTemplate!: boolean;
 
   // Unique subdomain
   @Index({ unique: true })
@@ -53,6 +51,18 @@ isTemplate!: boolean;
   @Column({ type: 'json', nullable: true })
   pages?: Record<string, any>;
 
+  // Description column
+  @Column({ type: 'text', nullable: false, default: '' })
+  description!: string;
+
+  // Template name
+  @Column({ type: 'varchar', nullable: true, default: '' })
+  templateName!: string;
+
+  // ✅ NEW: HTML template content (for iframe preview)
+  @Column({ type: 'text', nullable: true })
+  htmlContent?: string;
+
   // Ownership relation
   @ManyToOne(() => User, (user) => user.websites, {
     nullable: true,
@@ -71,5 +81,4 @@ isTemplate!: boolean;
 
   @UpdateDateColumn()
   updatedAt!: Date;
-
 }

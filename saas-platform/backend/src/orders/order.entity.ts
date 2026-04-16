@@ -4,6 +4,8 @@ import {
   Column,
   ManyToOne,
   JoinColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 
 import { User } from '../users/user.entity';
@@ -13,7 +15,6 @@ export type PaymentStatus = 'pending' | 'paid' | 'failed';
 
 @Entity()
 export class Order {
-
   @PrimaryGeneratedColumn()
   id!: number;
 
@@ -29,6 +30,12 @@ export class Order {
   paymentStatus!: PaymentStatus;
 
   @Column({ type: 'varchar', nullable: true })
-mpesaTransactionId!: string | null;
+  mpesaTransactionId!: string | null;
 
+  // Timestamps
+  @CreateDateColumn()
+  createdAt!: Date;
+
+  @UpdateDateColumn()
+  updatedAt!: Date;
 }

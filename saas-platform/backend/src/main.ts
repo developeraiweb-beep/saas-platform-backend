@@ -1,34 +1,25 @@
-import 'reflect-metadata';
-import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
-import helmet from 'helmet';
-import { ConfigService } from '@nestjs/config';
-
+import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 
 async function bootstrap() {
-
   const app = await NestFactory.create(AppModule);
 
-  const config = app.get(ConfigService);
+  // =========================
+  // GLOBAL PREFIX
+  // =========================
+  app.setGlobalPrefix('api');
 
   // =========================
-  // SECURITY HEADERS
-  // =========================
-  app.use(helmet());
-
-  // =========================
-  // STRICT CORS (FROM ENV)
+  // CORS (FRONTEND ACCESS)
   // =========================
   app.enableCors({
-    origin: config.get<string>('FRONTEND_URL'),
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    origin: true, // ✅ allow all origins properly
     credentials: true,
   });
 
   // =========================
-  // GLOBAL VALIDATION PIPE
+  // GLOBAL VALIDATION
   // =========================
   app.useGlobalPipes(
     new ValidationPipe({
@@ -39,13 +30,12 @@ async function bootstrap() {
   );
 
   // =========================
-  // GLOBAL EXCEPTION FILTER
+  // PORT
   // =========================
-  app.useGlobalFilters(new HttpExceptionFilter());
-
-  const port = config.get<number>('PORT') || 3001;
+  const port = process.env.PORT || 3001;
 
   await app.listen(port);
-}
 
+  console.log(`🚀 SaaS API running on: http://localhost:${port}/api`);
+}
 bootstrap();

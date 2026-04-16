@@ -9,6 +9,8 @@ import { GeneratorModule } from '../generator/generator.module';
 import { MpesaModule } from '../mpesa/mpesa.module';
 import { DeploymentModule } from '../deployment/deployment.module';
 
+import { TemplateSeeder } from './template.seeder';
+
 @Module({
   imports: [
     TypeOrmModule.forFeature([Website]),
@@ -16,14 +18,11 @@ import { DeploymentModule } from '../deployment/deployment.module';
     MpesaModule,
     DeploymentModule,
   ],
+  controllers: [WebsitesController],
   providers: [
     WebsitesService,
+    TemplateSeeder,
   ],
-  controllers: [
-    WebsitesController,
-  ],
-  exports: [
-    WebsitesService,
-  ],
+  exports: [WebsitesService],
 })
 export class WebsitesModule {}

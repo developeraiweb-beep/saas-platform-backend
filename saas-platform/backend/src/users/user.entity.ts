@@ -14,7 +14,6 @@ export type UserRole = 'admin' | 'business';
 
 @Entity()
 export class User {
-
   @PrimaryGeneratedColumn()
   id!: number;
 
@@ -32,6 +31,10 @@ export class User {
   })
   role!: UserRole;
 
+  // Track subscription status
+  @Column({ default: false })
+  isSubscribed!: boolean; // ✅ new property
+
   // Purchased websites
   @OneToMany(() => Website, (website) => website.owner)
   websites!: Website[];
@@ -41,5 +44,4 @@ export class User {
 
   @UpdateDateColumn()
   updatedAt!: Date;
-
 }

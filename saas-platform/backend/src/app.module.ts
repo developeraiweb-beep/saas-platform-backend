@@ -14,19 +14,16 @@ import { AdminModule } from './admin/admin.module';
 
 import { RolesGuard } from './auth/roles/roles.guard';
 
+// ✅ ADD THESE
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+
 @Module({
   imports: [
-
-    // =========================
-    // ENV CONFIG (GLOBAL)
-    // =========================
     ConfigModule.forRoot({
       isGlobal: true,
     }),
 
-    // =========================
-    // RATE LIMITING (ENV-BASED)
-    // =========================
     ThrottlerModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => [
@@ -37,9 +34,6 @@ import { RolesGuard } from './auth/roles/roles.guard';
       ],
     }),
 
-    // =========================
-    // DATABASE (ENV-BASED)
-    // =========================
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
@@ -48,11 +42,9 @@ import { RolesGuard } from './auth/roles/roles.guard';
         port: Number(config.get<string>('DB_PORT')),
         username: config.get<string>('DB_USERNAME'),
         password: config.get<string>('DB_PASSWORD'),
-        database: config.get<string>('DB_NAME'),
+        database: config.get<string>('DB_DATABASE'),
 
         autoLoadEntities: true,
-
-        // ✅ SAFE: Disabled in production
         synchronize: config.get<string>('NODE_ENV') !== 'production',
       }),
     }),
@@ -66,14 +58,17 @@ import { RolesGuard } from './auth/roles/roles.guard';
     AdminModule,
   ],
 
+  // ✅ ADD THIS
+  controllers: [AppController],
+
   providers: [
-    // Role-based access
+    // ✅ ADD THIS
+    AppService,
+
     {
       provide: APP_GUARD,
       useClass: RolesGuard,
     },
-
-    // Global rate limiting
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
